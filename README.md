@@ -32,7 +32,7 @@ The notebook turns fictional German updates into structured project records for 
 
 1. Download [site_updates.ipynb](site_updates.ipynb) and open it in [Google Colab](https://colab.research.google.com/) through **File → Upload notebook**, or open it in Jupyter. A CPU runtime is enough.
 2. Run all cells with `mode = "demo"`. The notebook creates `sample_updates.csv` with 15 notes and `demo_output.csv` with one illustrative answer. This run makes zero API calls.
-3. Open `demo_output.csv`. The example answer omits *bis Freitag*. The automated action check only detects whether an action is present, so the example demonstrates why the wording also needs review.
+3. Open demo_output.csv. The action_presence check passes when the output and the reference agree on whether a next action exists. The demo output leaves out bis Freitag (“by Friday”). Both answers still contain an action, so the check passes even though the deadline is missing.
 
 ## Compare the prompts with Gemini
 
@@ -43,4 +43,20 @@ The notebook turns fictional German updates into structured project records for 
 
 If an SDK upgrade conflicts with Colab’s packages, restore the versions from before the upgrade. For a runtime that originally had google-genai 2.12.1 and google-auth 2.49.0, run %pip install "google-genai==2.12.1" "google-auth==2.49.0", then restart the session and rerun the notebook cells.
 
-The offline workflow was verified with the illustrative answer. Live comparison scores are pending. With five comparison notes, the results can show how the prompt handles specific cases. A larger independent review would be needed to estimate accuracy on real project updates.
+The offline workflow was verified with the illustrative answer. With five comparison notes, the results can show how the prompt handles specific cases. A larger independent review would be needed to estimate accuracy on real project updates.
+
+## Live comparison results
+
+I tested both prompts on the same five fictional German project notes.
+Both returned valid structured responses for all five. v1 matched the
+reference visit status in 4 of 5 cases, and v2 matched it in 5 of 5.
+
+In case `eval04`, the note mentioned only a proposed date for the site
+visit. v1 labeled it `scheduled`. v2 labeled it `unclear`, which matched
+the reference. Both quoted the same sentence verbatim, so the quote
+check passed even when the status was wrong.
+
+I also reviewed the two notes with explicit next actions. Both prompts
+preserved the requested tasks and their deadlines. This comparison
+covers five fictional notes. A larger test set would show whether the
+status improvement holds across more examples.
