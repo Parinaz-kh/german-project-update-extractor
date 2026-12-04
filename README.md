@@ -47,18 +47,21 @@ The offline workflow was verified with the illustrative answer. With five compar
 
 ## Live comparison results
 
-I tested both prompts on the same five fictional German project notes.
-Both returned valid structured responses for all five. v1 matched the
-reference visit status in 4 of 5 cases, and v2 matched it in 5 of 5.
+I tested two prompts with Gemini 3.1 Flash-Lite on the same five
+fictional German site updates. In both runs, v1 matched the reference
+visit status on 4 of 5 notes, and v2 matched it on all 5.
 
-In case `eval04`, the note mentioned only a proposed date for the site
-visit. v1 labeled it `scheduled`. v2 labeled it `unclear`, which matched
-the reference. Both quoted the same sentence verbatim, so the quote
-check passed even when the status was wrong.
+The same case (`eval04`) accounted for the difference in both runs.
+The note said there was only a proposed date for the site visit.
+v1 labeled it `scheduled`. v2 explicitly required a confirmed
+appointment for that label and correctly returned `unclear`. Both
+prompts quoted the same sentence, so both passed the evidence check.
 
-I also reviewed the two notes with explicit next actions. Both prompts
-preserved the requested tasks and their deadlines. This comparison
-covers five fictional notes. A larger test set would show whether the
-status improvement holds across more examples.
+In the first run, I also reviewed the two notes with explicit next
+actions. Both prompts preserved the requested tasks and their deadlines.
+The automated `action_presence` check only measures whether the model
+and reference agree that an action exists.
 
 [First live comparison (CSV)](results/comparison_run1.csv) — baseline run before per-request token logging was added.
+In the repeat run, v2 averaged 269.4 tokens per note versus 163.2 for
+v1, about 65% more.
