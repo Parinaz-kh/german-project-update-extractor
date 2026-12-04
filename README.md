@@ -60,3 +60,5 @@ I also reviewed the two notes with explicit next actions. Both prompts
 preserved the requested tasks and their deadlines. This comparison
 covers five fictional notes. A larger test set would show whether the
 status improvement holds across more examples.
+
+[First live comparison (CSV)](results/comparison_run1.csv) — baseline run before per-request token logging was added.
