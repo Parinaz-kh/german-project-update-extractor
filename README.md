@@ -41,4 +41,6 @@ The notebook turns fictional German updates into structured project records for 
 3. Set `mode = "one"` for one live example, or `mode = "compare"` for ten requests across both prompts. The last code cell asks you to confirm the number of requests. The query contains the prompt and the fictional note. The reference answer stays local.
 4. Open `live_single.csv` or `live_comparison.csv` to see predictions, reference answers, check results, and request errors. Review incorrect statuses, invented actions, and missing deadlines. A rerun overwrites the output for that mode.
 
+If an SDK upgrade conflicts with Colab’s packages, restore the versions from before the upgrade. For a runtime that originally had google-genai 2.12.1 and google-auth 2.49.0, run %pip install "google-genai==2.12.1" "google-auth==2.49.0", then restart the session and rerun the notebook cells.
+
 The offline workflow was verified with the illustrative answer. Live comparison scores are pending. With five comparison notes, the results can show how the prompt handles specific cases. A larger independent review would be needed to estimate accuracy on real project updates.
